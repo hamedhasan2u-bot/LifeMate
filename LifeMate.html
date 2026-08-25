@@ -1,0 +1,3040 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6c5ce7">
+<title>LifeMate — Daily life-এর সঙ্গী</title>
+
+<style>
+:root{
+ --primary:#6c5ce7;
+ --secondary:#00b894;
+ --danger:#e74c3c;
+ --warning:#f39c12;
+ --bg:#f4f6fb;
+ --card:#ffffff;
+ --text:#20232d;
+ --muted:#747986;
+ --border:#e2e5ed;
+ --shadow:0 10px 30px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,"Noto Sans Bengali",sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ padding-bottom:80px;
+ transition:.3s;
+}
+body.dark{
+ --bg:#101218;
+ --card:#1b1e27;
+ --text:#f4f4f5;
+ --muted:#a7aab3;
+ --border:#343743;
+ --shadow:0 10px 30px rgba(0,0,0,.3);
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+
+header{
+ position:sticky;
+ top:0;
+ z-index:100;
+ color:white;
+ background:linear-gradient(135deg,#6c5ce7,#8e44ad);
+ padding:15px;
+ box-shadow:0 7px 25px rgba(0,0,0,.18);
+}
+.header-inner{
+ max-width:1000px;
+ margin:auto;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+.logo{
+ font-size:25px;
+ font-weight:900;
+}
+.creator{
+ font-size:11px;
+ opacity:.85;
+ margin-top:4px;
+}
+.dark-btn{
+ width:42px;
+ height:42px;
+ border:0;
+ border-radius:50%;
+ background:#ffffff25;
+ color:white;
+ font-size:20px;
+}
+
+main{
+ max-width:1000px;
+ margin:auto;
+ padding:15px;
+}
+.page{display:none}
+.page.active{
+ display:block;
+ animation:pageIn .3s ease;
+}
+@keyframes pageIn{
+ from{opacity:0;transform:translateY(10px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.hero{
+ padding:10px 3px 15px;
+}
+.hero h2{margin:5px 0}
+.date{
+ color:var(--muted);
+ font-size:13px;
+}
+.quote{
+ color:var(--muted);
+ font-size:13px;
+ margin-top:7px;
+}
+
+.card{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:18px;
+ padding:15px;
+ margin-bottom:13px;
+ box-shadow:var(--shadow);
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.tile{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:18px;
+ padding:15px;
+ min-height:115px;
+ box-shadow:var(--shadow);
+ transition:.2s;
+ cursor:pointer;
+}
+.tile:hover{
+ transform:translateY(-4px);
+}
+.tile-icon{font-size:28px}
+.tile b{
+ display:block;
+ margin-top:8px;
+}
+.muted{
+ color:var(--muted);
+ font-size:12px;
+}
+
+.row{
+ display:flex;
+ gap:8px;
+ margin-bottom:10px;
+}
+.row>*{flex:1;min-width:0}
+
+input,textarea,select{
+ width:100%;
+ padding:11px;
+ border-radius:11px;
+ border:1px solid var(--border);
+ background:var(--card);
+ color:var(--text);
+ outline:none;
+}
+textarea{
+ min-height:100px;
+ resize:vertical;
+}
+
+.btn{
+ border:0;
+ border-radius:11px;
+ padding:10px 14px;
+ background:var(--primary);
+ color:white;
+}
+.btn.secondary{
+ background:#e8e7f7;
+ color:#5148a5;
+}
+.dark .btn.secondary{
+ background:#30333e;
+ color:white;
+}
+.btn.success{background:var(--secondary)}
+.btn.danger{background:var(--danger)}
+.btn.warning{background:var(--warning)}
+
+.title{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin:10px 0 13px;
+}
+
+.list{
+ display:flex;
+ flex-direction:column;
+ gap:9px;
+}
+.item{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:15px;
+ padding:12px;
+}
+.grow{
+ flex:1;
+ min-width:0;
+}
+.done{
+ text-decoration:line-through;
+ opacity:.5;
+}
+
+.progress{
+ height:10px;
+ background:#e6e8ee;
+ border-radius:20px;
+ overflow:hidden;
+ margin-top:8px;
+}
+.dark .progress{background:#30333d}
+.fill{
+ height:100%;
+ width:0;
+ background:linear-gradient(90deg,#6c5ce7,#00cec9);
+ transition:.5s;
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:8px;
+}
+.stat{
+ text-align:center;
+ padding:12px 5px;
+ border:1px solid var(--border);
+ background:var(--card);
+ border-radius:15px;
+}
+.stat b{
+ display:block;
+ font-size:19px;
+ margin:5px 0;
+}
+
+.badge{
+ display:inline-block;
+ padding:5px 9px;
+ border-radius:20px;
+ background:#eceafa;
+ color:#5d55b3;
+ font-size:11px;
+}
+.dark .badge{
+ background:#30333e;
+ color:#ddd;
+}
+
+.bottom-nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ height:68px;
+ z-index:200;
+ background:var(--card);
+ border-top:1px solid var(--border);
+ display:flex;
+ justify-content:space-around;
+ align-items:center;
+}
+.nav{
+ background:none;
+ border:0;
+ color:var(--muted);
+ font-size:10px;
+}
+.nav span{
+ display:block;
+ font-size:21px;
+ margin-bottom:2px;
+}
+.nav.active{
+ color:var(--primary);
+ font-weight:bold;
+}
+
+.calc{
+ background:#101217;
+ padding:13px;
+ border-radius:18px;
+}
+.calc-display{
+ width:100%;
+ height:65px;
+ border:0;
+ background:#1b1e25;
+ color:white;
+ font-size:27px;
+ text-align:right;
+ padding:10px;
+ margin-bottom:8px;
+}
+.calc-grid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:7px;
+}
+.calc-grid button{
+ height:48px;
+ border:0;
+ border-radius:10px;
+ background:#292d36;
+ color:white;
+ font-size:16px;
+}
+.calc-grid .op{background:#5148a5}
+.calc-grid .equal{background:#00a884}
+
+.timer{
+ text-align:center;
+ font-size:45px;
+ font-weight:bold;
+ padding:18px;
+}
+
+.achievements{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+}
+.achievement{
+ padding:14px;
+ border-radius:15px;
+ border:1px solid var(--border);
+ background:var(--card);
+}
+.locked{
+ opacity:.4;
+ filter:grayscale(1);
+}
+
+.tool-tabs{
+ display:flex;
+ gap:7px;
+ overflow:auto;
+ margin-bottom:12px;
+}
+.tool-tab{
+ white-space:nowrap;
+ border:1px solid var(--border);
+ background:var(--card);
+ color:var(--text);
+ border-radius:20px;
+ padding:8px 13px;
+}
+.tool-tab.active{
+ background:var(--primary);
+ color:white;
+}
+
+.toast{
+ position:fixed;
+ left:50%;
+ bottom:82px;
+ transform:translate(-50%,20px);
+ background:#202124;
+ color:white;
+ padding:11px 18px;
+ border-radius:25px;
+ opacity:0;
+ pointer-events:none;
+ transition:.25s;
+ z-index:500;
+}
+.toast.show{
+ opacity:1;
+ transform:translate(-50%,0);
+}
+
+@media(min-width:700px){
+ .grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:480px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .row{flex-wrap:wrap}
+ .row>*{flex-basis:45%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="header-inner">
+<div>
+<div class="logo">✨ LifeMate</div>
+<div class="creator">
+Mohammad Anas • 01879056866
+</div>
+</div>
+<button class="dark-btn" onclick="toggleDark()">🌙</button>
+</div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section id="home" class="page active">
+
+<div class="hero">
+<h2 id="greeting">আসসালামু আলাইকুম 👋</h2>
+<div id="today" class="date"></div>
+<div id="quote" class="quote"></div>
+</div>
+
+<div class="card">
+<b>📊 Today's Progress</b>
+<span id="progressText" style="float:right">0%</span>
+<div class="progress">
+<div id="progressBar" class="fill"></div>
+</div>
+<p id="streakText" class="muted"></p>
+</div>
+
+<div class="stats">
+<div class="stat">🔥<b id="streak">0</b><small>Day Streak</small></div>
+<div class="stat">✅<b id="doneCount">0</b><small>Done</small></div>
+<div class="stat">📚<b id="studyCount">0</b><small>Study min</small></div>
+<div class="stat">💰<b id="expenseTotal">৳0</b><small>Expense</small></div>
+</div>
+
+<br>
+
+<div class="grid">
+
+<div class="tile" onclick="openPage('tasks')">
+<div class="tile-icon">✅</div>
+<b>To-Do</b>
+<small id="taskCount" class="muted"></small>
+</div>
+
+<div class="tile" onclick="openPage('goals')">
+<div class="tile-icon">🎯</div>
+<b>Goals</b>
+<small id="goalCount" class="muted"></small>
+</div>
+
+<div class="tile" onclick="openPage('student')">
+<div class="tile-icon">📚</div>
+<b>Student Mode</b>
+<small class="muted">Study • Exam • GPA</small>
+</div>
+
+<div class="tile" onclick="openPage('routine')">
+<div class="tile-icon">⏰</div>
+<b>Routine</b>
+<small class="muted">Daily • Weekly</small>
+</div>
+
+<div class="tile" onclick="openPage('notes')">
+<div class="tile-icon">📝</div>
+<b>Notes</b>
+<small id="noteCount" class="muted"></small>
+</div>
+
+<div class="tile" onclick="openPage('money')">
+<div class="tile-icon">💰</div>
+<b>Money</b>
+<small class="muted">Income • Expense</small>
+</div>
+
+<div class="tile" onclick="openPage('calculator')">
+<div class="tile-icon">🧮</div>
+<b>Calculator</b>
+<small class="muted">Scientific • Business</small>
+</div>
+
+<div class="tile" onclick="openPage('tools')">
+<div class="tile-icon">🧰</div>
+<b>Extra Tools</b>
+<small class="muted">Age • Timer • Converter</small>
+</div>
+
+<div class="tile" onclick="openPage('achievements')">
+<div class="tile-icon">🏆</div>
+<b>Achievements</b>
+<small class="muted">Badges • Milestones</small>
+</div>
+
+<div class="tile" onclick="openPage('settings')">
+<div class="tile-icon">⚙️</div>
+<b>Settings</b>
+<small class="muted">Profile • Backup</small>
+</div>
+
+</div>
+</section>
+
+
+<!-- TASKS -->
+<section id="tasks" class="page">
+
+<div class="title">
+<h2>✅ To-Do</h2>
+<button class="btn secondary" onclick="openPage('home')">Home</button>
+</div>
+
+<div class="card">
+
+<div class="row">
+<input id="taskName" placeholder="কাজের নাম">
+<input id="taskDate" type="datetime-local">
+</div>
+
+<div class="row">
+<select id="taskPriority">
+<option>Low</option>
+<option selected>Medium</option>
+<option>High</option>
+</select>
+
+<select id="taskCategory">
+<option>Personal</option>
+<option>Study</option>
+<option>Business</option>
+<option>Health</option>
+<option>Other</option>
+</select>
+
+<button class="btn" onclick="addTask()">Add Task</button>
+</div>
+
+</div>
+
+<div id="taskList" class="list"></div>
+
+</section>
+
+
+<!-- GOALS -->
+<section id="goals" class="page">
+
+<div class="title">
+<h2>🎯 Goals</h2>
+<button class="btn secondary" onclick="openPage('home')">Home</button>
+</div>
+
+<div class="card">
+<div class="row">
+<input id="goalName" placeholder="আপনার Goal">
+<select id="goalType">
+<option>Short-term</option>
+<option>Long-term</option>
+</select>
+<input id="goalDeadline" type="date">
+<button class="btn" onclick="addGoal()">Add</button>
+</div>
+</div>
+
+<div id="goalList" class="list"></div>
+
+</section>
+
+
+<!-- STUDENT -->
+<section id="student" class="page">
+
+<div class="title">
+<h2>📚 Student Mode</h2>
+<button class="btn secondary" onclick="openPage('home')">Home</button>
+</div>
+
+<div class="card">
+
+<h3>🍅 Pomodoro Study Timer</h3>
+
+<div id="pomodoro" class="timer">25:00</div>
+
+<div class="row">
+<button class="btn" onclick="startPomodoro()">▶ Start</button>
+<button class="btn secondary" onclick="pausePomodoro()">⏸ Pause</button>
+<button class="btn danger" onclick="resetPomodoro()">↻ Reset</button>
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h3>📖 Study Session</h3>
+
+<div class="row">
+<input id="subjectName" placeholder="Subject">
+<input id="studyMinutes" type="number" placeholder="Minutes">
+<button class="btn" onclick="addStudy()">Save</button>
+</div>
+
+<div id="studyList" class="list"></div>
+
+</div>
+
+
+<div class="card">
+
+<h3>📅 Exam Countdown</h3>
+
+<div class="row">
+<input id="examName" placeholder="Exam name">
+<input id="examDate" type="date">
+<button class="btn" onclick="addExam()">Add</button>
+</div>
+
+<div id="examList" class="list"></div>
+
+</div>
+
+
+<div class="card">
+
+<h3>📝 Assignment Tracker</h3>
+
+<div class="row">
+<input id="assignmentName" placeholder="Assignment">
+<input id="assignmentDate" type="date">
+<button class="btn" onclick="addAssignment()">Add</button>
+</div>
+
+<div id="assignmentList" class="list"></div>
+
+</div>
+
+
+<div class="card">
+
+<h3>📊 Result / GPA Calculator</h3>
+
+<div class="row">
+<input id="marks" type="number" placeholder="Obtained Marks">
+<input id="fullMarks" type="number" value="100">
+<button class="btn" onclick="calculateMarks()">Calculate</button>
+</div>
+
+<p id="marksResult" class="badge">Result</p>
+
+</div>
+
+</section>
+
+
+<!-- ROUTINE -->
+<section id="routine" class="page">
+
+<div class="title">
+<h2>⏰ Routine</h2>
+<button class="btn secondary" onclick="openPage('home')">Home</button>
+</div>
+
+<div class="card">
+
+<div class="row">
+<input id="routineName" placeholder="Routine কাজ">
+<input id="routineTime" type="time">
+</div>
+
+<div class="row">
+
+<select id="routinePart">
+<option>সকাল</option>
+<option>দুপুর</option>
+<option>বিকেল</option>
+<option>রাত</option>
+</select>
+
+<select id="routineRepeat">
+<option>Daily</option>
+<option>Weekly</option>
+</select>
+
+<button class="btn" onclick="addRoutine()">Add Routine</button>
+
+</div>
+
+</div>
+
+<div id="routineList" class="list"></div>
+
+</section>
+
+
+<!-- NOTES -->
+<section id="notes" class="page">
+
+<div class="title">
+<h2>📝 Notes</h2>
+<button class="btn secondary" onclick="openPage('home')">Home</button>
+</div>
+
+<div class="card">
+
+<input id="noteTitle" placeholder="Note title">
+
+<br><br>
+
+<textarea id="noteBody" placeholder="আপনার Note লিখুন..."></textarea>
+
+<br><br>
+
+<label>
+<input id="importantNote" type="checkbox" style="width:auto">
+⭐ Important
+</label>
+
+<br><br>
+
+<button class="btn" onclick="addNote()">Save Note</button>
+
+</div>
+
+<input id="noteSearch"
+placeholder="🔎 Search notes..."
+oninput="renderNotes()">
+
+<br><br>
+
+<div id="noteList" class="list"></div>
+
+</section>
+
+
+<!-- MONEY -->
+<section id="money" class="page">
+
+<div class="title">
+<h2>💰 Money Manager</h2>
+<button class="btn secondary" onclick="openPage('home')">Home</button>
+</div>
+
+<div class="stats">
+
+<div class="stat">
+💵
+<b id="incomeTotal">৳0</b>
+<small>Income</small>
+</div>
+
+<div class="stat">
+💸
+<b id="moneyExpense">৳0</b>
+<small>Expense</small>
+</div>
+
+<div class="stat">
+💰
+<b id="balanceTotal">৳0</b>
+<small>Balance</small>
+</div>
+
+<div class="stat">
+🎯
+<b id="budgetTotal">৳0</b>
+<small>Budget</small>
+</div>
+
+</div>
+
+<br>
+
+<div class="card">
+
+<div class="row">
+
+<select id="moneyType">
+<option>Expense</option>
+<option>Income</option>
+</select>
+
+<input id="moneyDescription" placeholder="Description">
+
+<input id="moneyAmount" type="number" placeholder="Amount">
+
+</div>
+
+<div class="row">
+
+<select id="moneyCategory">
+<option>Food</option>
+<option>Transport</option>
+<option>Study</option>
+<option>Business</option>
+<option>Shopping</option>
+<option>Other</option>
+</select>
+
+<button class="btn" onclick="addMoney()">Add</button>
+
+</div>
+
+<div class="row">
+
+<input id="budgetInput" type="number" placeholder="Monthly Budget">
+
+<button class="btn secondary" onclick="setBudget()">Set Budget</button>
+
+</div>
+
+</div>
+
+<div id="moneyList" class="list"></div>
+
+</section>
+
+
+<!-- CALCULATOR -->
+<section id="calculator" class="page">
+
+<div class="title">
+<h2>🧮 Scientific Calculator</h2>
+<button class="btn secondary" onclick="openPage('home')">Home</button>
+</div>
+
+<div class="calc">
+
+<input id="calcDisplay" class="calc-display" value="0" readonly>
+
+<div class="calc-grid">
+
+<button onclick="calcInput('7')">7</button>
+<button onclick="calcInput('8')">8</button>
+<button onclick="calcInput('9')">9</button>
+<button class="op" onclick="calcInput('/')">÷</button>
+
+<button onclick="calcInput('4')">4</button>
+<button onclick="calcInput('5')">5</button>
+<button onclick="calcInput('6')">6</button>
+<button class="op" onclick="calcInput('*')">×</button>
+
+<button onclick="calcInput('1')">1</button>
+<button onclick="calcInput('2')">2</button>
+<button onclick="calcInput('3')">3</button>
+<button class="op" onclick="calcInput('-')">−</button>
+
+<button onclick="calcInput('0')">0</button>
+<button onclick="calcInput('.')">.</button>
+<button class="op" onclick="calcInput('+')">+</button>
+<button class="equal" onclick="calculate()">=</button>
+
+<button onclick="scientific('sin')">sin</button>
+<button onclick="scientific('cos')">cos</button>
+<button onclick="scientific('tan')">tan</button>
+<button onclick="scientific('sqrt')">√</button>
+
+<button onclick="scientific('log')">log</button>
+<button onclick="scientific('ln')">ln</button>
+<button onclick="scientific('square')">x²</button>
+<button onclick="calcInput('**')">xʸ</button>
+
+<button onclick="clearCalc()">AC</button>
+<button onclick="backspace()">⌫</button>
+<button onclick="calcInput('(')">(</button>
+<button onclick="calcInput(')')">)</button>
+
+</div>
+</div>
+
+
+<div class="card">
+
+<h3>💼 Business Calculator</h3>
+
+<div class="row">
+<input id="costPrice" type="number" placeholder="Cost Price">
+<input id="sellPrice" type="number" placeholder="Selling Price">
+<button class="btn" onclick="profitLoss()">Profit/Loss</button>
+</div>
+
+<p id="profitResult"></p>
+
+<hr>
+
+<div class="row">
+<input id="vatAmount" type="number" placeholder="Amount">
+<input id="vatRate" type="number" placeholder="VAT/GST %">
+<button class="btn" onclick="vatCalc()">VAT/GST</button>
+</div>
+
+<p id="vatResult"></p>
+
+</div>
+
+</section>
+
+
+<!-- TOOLS -->
+<section id="tools" class="page">
+
+<div class="title">
+<h2>🧰 Extra Tools</h2>
+<button class="btn secondary" onclick="openPage('home')">Home</button>
+</div>
+
+<div class="tool-tabs">
+
+<button class="tool-tab active" onclick="showTool('ageTool',this)">Age</button>
+<button class="tool-tab" onclick="showTool('dateTool',this)">Date</button>
+<button class="tool-tab" onclick="showTool('countTool',this)">Countdown</button>
+<button class="tool-tab" onclick="showTool('timerTool',this)">Timer</button>
+<button class="tool-tab" onclick="showTool('convertTool',this)">Convert</button>
+<button class="tool-tab" onclick="showTool('tipTool',this)">Tip</button>
+<button class="tool-tab" onclick="showTool('discountTool',this)">Discount</button>
+
+</div>
+
+
+<div id="ageTool" class="card tool">
+
+<h3>🎂 Age Calculator</h3>
+
+<div class="row">
+<input id="birthDate" type="date">
+<button class="btn" onclick="ageCalculator()">Calculate</button>
+</div>
+
+<p id="ageResult"></p>
+
+</div>
+
+
+<div id="dateTool" class="card tool" style="display:none">
+
+<h3>📅 Date Difference</h3>
+
+<div class="row">
+<input id="dateOne" type="date">
+<input id="dateTwo" type="date">
+<button class="btn" onclick="dateDifference()">Calculate</button>
+</div>
+
+<p id="dateResult"></p>
+
+</div>
+
+
+<div id="countTool" class="card tool" style="display:none">
+
+<h3>⏳ Countdown</h3>
+
+<input id="countDate" type="datetime-local">
+
+<br><br>
+
+<button class="btn" onclick="startCountdown()">Start</button>
+
+<h2 id="countResult">—</h2>
+
+</div>
+
+
+<div id="timerTool" class="card tool" style="display:none">
+
+<h3>⏱ Timer</h3>
+
+<input id="timerSeconds" type="number" placeholder="Seconds">
+
+<br><br>
+
+<button class="btn" onclick="startSimpleTimer()">Start</button>
+
+<h2 id="simpleTimer">00:00</h2>
+
+</div>
+
+
+<div id="convertTool" class="card tool" style="display:none">
+
+<h3>📏 Unit Converter</h3>
+
+<select id="conversionType" onchange="loadUnits()">
+<option>Length</option>
+<option>Weight</option>
+<option>Temperature</option>
+</select>
+
+<br><br>
+
+<div class="row">
+
+<input id="convertValue" type="number">
+
+<select id="convertFrom"></select>
+
+<select id="convertTo"></select>
+
+<button class="btn" onclick="convert()">Go</button>
+
+</div>
+
+<p id="convertResult"></p>
+
+</div>
+
+
+<div id="tipTool" class="card tool" style="display:none">
+
+<h3>💵 Tip Calculator</h3>
+
+<div class="row">
+<input id="tipBill" type="number" placeholder="Bill">
+<input id="tipPercent" type="number" placeholder="Tip %">
+<button class="btn" onclick="tipCalculator()">Calculate</button>
+</div>
+
+<p id="tipResult"></p>
+
+</div>
+
+
+<div id="discountTool" class="card tool" style="display:none">
+
+<h3>🏷 Discount Calculator</h3>
+
+<div class="row">
+<input id="discountPrice" type="number" placeholder="Price">
+<input id="discountPercent" type="number" placeholder="Discount %">
+<button class="btn" onclick="discountCalculator()">Calculate</button>
+</div>
+
+<p id="discountResult"></p>
+
+</div>
+
+</section>
+
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements" class="page">
+
+<div class="title">
+<h2>🏆 Achievements</h2>
+<button class="btn secondary" onclick="openPage('home')">Home</button>
+</div>
+
+<div id="achievementList" class="achievements"></div>
+
+</section>
+
+
+<!-- SETTINGS -->
+<section id="settings" class="page">
+
+<div class="title">
+<h2>⚙️ Settings</h2>
+<button class="btn secondary" onclick="openPage('home')">Home</button>
+</div>
+
+
+<div class="card">
+
+<h3>👤 Personal Profile</h3>
+
+<div class="row">
+<input id="profileName" placeholder="আপনার নাম">
+<input id="profileAge" type="number" placeholder="বয়স">
+<button class="btn" onclick="saveProfile()">Save</button>
+</div>
+
+<p class="muted">
+👤 Creator: Mohammad Anas<br>
+📞 Contact: 01879056866
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>🔔 Notifications</h3>
+
+<button class="btn" onclick="enableNotifications()">
+Enable Notification
+</button>
+
+</div>
+
+
+<div class="card">
+
+<h3>💾 Backup / Restore</h3>
+
+<button class="btn" onclick="exportBackup()">📤 Export Backup</button>
+
+<label class="btn secondary">
+📥 Import Backup
+<input type="file" accept=".json"
+onchange="importBackup(event)"
+style="display:none">
+</label>
+
+</div>
+
+
+<div class="card">
+
+<h3>📅 Smart Date</h3>
+
+<p class="muted">
+তারিখ প্রতিদিন নিজে নিজে পরিবর্তন হবে।
+</p>
+
+<button class="btn secondary" onclick="showToday()">
+আজকের তারিখ
+</button>
+
+</div>
+
+
+<div class="card">
+
+<b>⭐ LifeMate — Daily life-এর সঙ্গী</b>
+
+<p class="muted">
+DayFlow • MyDay • DailyX • LifeTrack •
+DayMaster • NexDay • LifeHub • DayWise • MyLife Pro
+</p>
+
+<br>
+
+👤 Mohammad Anas<br>
+📞 01879056866
+
+</div>
+
+
+<button class="btn danger" onclick="resetApp()">
+🗑 সব Data Delete
+</button>
+
+</section>
+
+</main>
+
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+
+<button class="nav active" onclick="nav(this,'home')">
+<span>🏠</span>Home
+</button>
+
+<button class="nav" onclick="nav(this,'tasks')">
+<span>✅</span>Tasks
+</button>
+
+<button class="nav" onclick="nav(this,'student')">
+<span>📚</span>Study
+</button>
+
+<button class="nav" onclick="nav(this,'calculator')">
+<span>🧮</span>Calc
+</button>
+
+<button class="nav" onclick="nav(this,'settings')">
+<span>⚙️</span>Settings
+</button>
+
+</nav>
+
+
+<div id="toast" class="toast"></div>
+
+
+<script>
+
+/* =========================
+   DATABASE
+========================= */
+
+const STORAGE_KEY="LifeMate_V3_DATA";
+
+let data=JSON.parse(
+ localStorage.getItem(STORAGE_KEY)
+ ||
+ `{
+ "name":"",
+ "age":"",
+ "tasks":[],
+ "goals":[],
+ "study":[],
+ "routine":[],
+ "notes":[],
+ "money":[],
+ "budget":0,
+ "exams":[],
+ "assignments":[],
+ "streak":{"last":"","days":0},
+ "dark":false
+ }`
+);
+
+const $=id=>document.getElementById(id);
+
+
+/* =========================
+   SAVE
+========================= */
+
+function save(){
+ localStorage.setItem(
+  STORAGE_KEY,
+  JSON.stringify(data)
+ );
+ renderAll();
+ updateDashboard();
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+function openPage(id){
+
+ document.querySelectorAll(".page")
+ .forEach(p=>p.classList.remove("active"));
+
+ $(id).classList.add("active");
+
+ window.scrollTo(0,0);
+}
+
+function nav(button,id){
+
+ document.querySelectorAll(".nav")
+ .forEach(n=>n.classList.remove("active"));
+
+ button.classList.add("active");
+
+ openPage(id);
+}
+
+
+/* =========================
+   TOAST
+========================= */
+
+function toast(message){
+
+ const t=$("toast");
+
+ t.textContent=message;
+ t.classList.add("show");
+
+ setTimeout(()=>{
+  t.classList.remove("show");
+ },2500);
+}
+
+
+/* =========================
+   DARK MODE
+========================= */
+
+function toggleDark(){
+
+ data.dark=!data.dark;
+
+ document.body.classList.toggle(
+  "dark",
+  data.dark
+ );
+
+ save();
+}
+
+
+/* =========================
+   DATE
+========================= */
+
+function todayKey(){
+
+ return new Date()
+ .toISOString()
+ .slice(0,10);
+
+}
+
+function updateDate(){
+
+ $("today").textContent=
+ new Date().toLocaleDateString(
+  "bn-BD",
+  {
+   weekday:"long",
+   day:"numeric",
+   month:"long",
+   year:"numeric"
+  }
+ );
+
+}
+
+
+/* =========================
+   STREAK
+========================= */
+
+function updateStreak(){
+
+ let today=todayKey();
+
+ if(data.streak.last!==today){
+
+  if(data.streak.last){
+
+   let last=new Date(data.streak.last);
+   let now=new Date(today);
+
+   let diff=Math.round(
+    (now-last)/86400000
+   );
+
+   if(diff===1){
+    data.streak.days++;
+   }else{
+    data.streak.days=1;
+   }
+
+  }else{
+   data.streak.days=1;
+  }
+
+  data.streak.last=today;
+
+  localStorage.setItem(
+   STORAGE_KEY,
+   JSON.stringify(data)
+  );
+ }
+
+}
+
+
+/* =========================
+   DASHBOARD
+========================= */
+
+function updateDashboard(){
+
+ updateStreak();
+ updateDate();
+
+ let tasks=data.tasks.length;
+ let goals=data.goals.length;
+ let routine=data.routine.length;
+
+ let doneTasks=
+ data.tasks.filter(x=>x.done).length;
+
+ let doneGoals=
+ data.goals.filter(x=>x.progress>=100).length;
+
+ let doneRoutine=
+ data.routine.filter(x=>x.done).length;
+
+ let total=tasks+goals+routine;
+ let done=doneTasks+doneGoals+doneRoutine;
+
+ let percent=
+ total?Math.round(done/total*100):0;
+
+ $("progressText").textContent=
+ percent+"%";
+
+ $("progressBar").style.width=
+ percent+"%";
+
+ $("streak").textContent=
+ data.streak.days;
+
+ $("doneCount").textContent=
+ done;
+
+ $("studyCount").textContent=
+ data.study.reduce(
+  (sum,x)=>sum+x.minutes,
+  0
+ );
+
+ let expense=
+ data.money
+ .filter(x=>x.type==="Expense")
+ .reduce((s,x)=>s+x.amount,0);
+
+ $("expenseTotal").textContent=
+ "৳"+expense;
+
+ $("taskCount").textContent=
+ tasks+" tasks";
+
+ $("goalCount").textContent=
+ goals+" goals";
+
+ $("noteCount").textContent=
+ data.notes.length+" notes";
+
+ $("streakText").textContent=
+ data.streak.days>=30
+ ?"🏆 অসাধারণ! ৩০ দিনের Streak!"
+ :data.streak.days>=7
+ ?"🔥 ১ সপ্তাহের Streak সম্পূর্ণ!"
+ :"🔥 "+data.streak.days+" দিনের Streak চলছে";
+
+ $("greeting").textContent=
+ (data.name||"বন্ধু")+
+ ", আজ কী করতে হবে? 👋";
+
+ let quotes=[
+ "আজকের ছোট কাজটাই আগামীকালের বড় ফল তৈরি করে। 🌱",
+ "নিজের লক্ষ্যকে সময় দাও। 🎯",
+ "পরিশ্রম + নিয়মিততা = উন্নতি। ⭐",
+ "আজ একটু এগিয়ে যাও। 🚀"
+ ];
+
+ $("quote").textContent=
+ "💡 "+quotes[
+  new Date().getDate()%quotes.length
+ ];
+
+}
+
+
+/* =========================
+   PROFILE
+========================= */
+
+function saveProfile(){
+
+ let name=$("profileName").value.trim();
+
+ if(!name){
+  toast("নাম লিখুন");
+  return;
+ }
+
+ data.name=name;
+ data.age=$("profileAge").value;
+
+ save();
+
+ toast(
+  "স্বাগতম, "+name+"! 👋"
+ );
+
+}
+
+
+/* =========================
+   TASKS
+========================= */
+
+function addTask(){
+
+ let name=$("taskName").value.trim();
+
+ if(!name){
+  toast("কাজের নাম লিখুন");
+  return;
+ }
+
+ data.tasks.push({
+
+  id:Date.now(),
+
+  name:name,
+
+  date:$("taskDate").value,
+
+  priority:$("taskPriority").value,
+
+  category:$("taskCategory").value,
+
+  done:false,
+
+  notified:false
+
+ });
+
+ $("taskName").value="";
+
+ save();
+
+ toast("Task যোগ হয়েছে ✅");
+
+}
+
+function renderTasks(){
+
+ let list=$("taskList");
+
+ if(!data.tasks.length){
+
+  list.innerHTML=
+  `<div class="card muted">
+  কোনো Task নেই 😊
+  </div>`;
+
+  return;
+ }
+
+ list.innerHTML=data.tasks.map(t=>`
+
+ <div class="item">
+
+ <input type="checkbox"
+ ${t.done?"checked":""}
+ onchange="toggleTask(${t.id})">
+
+ <div class="grow ${t.done?"done":""}">
+
+ <b>${escapeHTML(t.name)}</b>
+
+ <div class="muted">
+ ${t.priority} •
+ ${t.category}
+ ${t.date?" • "+new Date(t.date).toLocaleString():""}
+ </div>
+
+ </div>
+
+ <button class="btn danger"
+ onclick="deleteItem('tasks',${t.id})">
+ ×
+ </button>
+
+ </div>
+
+ `).join("");
+
+}
+
+function toggleTask(id){
+
+ let t=data.tasks.find(x=>x.id===id);
+
+ t.done=!t.done;
+
+ save();
+
+}
+
+function deleteItem(type,id){
+
+ data[type]=data[type]
+ .filter(x=>x.id!==id);
+
+ save();
+
+}
+
+
+/* =========================
+   GOALS
+========================= */
+
+function addGoal(){
+
+ let name=$("goalName").value.trim();
+
+ if(!name){
+  toast("Goal লিখুন");
+  return;
+ }
+
+ data.goals.push({
+
+  id:Date.now(),
+
+  name:name,
+
+  type:$("goalType").value,
+
+  deadline:$("goalDeadline").value,
+
+  progress:0
+
+ });
+
+ $("goalName").value="";
+
+ save();
+
+ toast("Goal যোগ হয়েছে 🎯");
+
+}
+
+function renderGoals(){
+
+ let list=$("goalList");
+
+ if(!data.goals.length){
+
+  list.innerHTML=
+  `<div class="card muted">
+  কোনো Goal নেই 🎯
+  </div>`;
+
+  return;
+
+ }
+
+ list.innerHTML=data.goals.map(g=>`
+
+ <div class="item">
+
+ <div class="grow">
+
+ <b>${escapeHTML(g.name)}</b>
+
+ <span class="badge">
+ ${g.type}
+ </span>
+
+ <div class="muted">
+ Deadline:
+ ${g.deadline||"Not set"}
+ </div>
+
+ <div class="progress">
+
+ <div class="fill"
+ style="width:${g.progress}%">
+ </div>
+
+ </div>
+
+ <br>
+
+ <input type="range"
+ min="0"
+ max="100"
+ value="${g.progress}"
+ onchange="goalProgress(${g.id},this.value)">
+
+ </div>
+
+ <button class="btn danger"
+ onclick="deleteItem('goals',${g.id})">
+ ×
+ </button>
+
+ </div>
+
+ `).join("");
+
+}
+
+function goalProgress(id,value){
+
+ let g=data.goals.find(x=>x.id===id);
+
+ g.progress=Number(value);
+
+ if(g.progress>=100){
+
+  toast("🎉 Goal Complete! ⭐");
+
+ }
+
+ save();
+
+}
+
+
+/* =========================
+   STUDY
+========================= */
+
+let pomoSeconds=25*60;
+let pomoInterval=null;
+
+function updatePomodoro(){
+
+ let m=Math.floor(pomoSeconds/60);
+ let s=pomoSeconds%60;
+
+ $("pomodoro").textContent=
+ String(m).padStart(2,"0")
+ +":"+
+ String(s).padStart(2,"0");
+
+}
+
+function startPomodoro(){
+
+ if(pomoInterval)return;
+
+ pomoInterval=setInterval(()=>{
+
+  if(pomoSeconds<=0){
+
+   clearInterval(pomoInterval);
+   pomoInterval=null;
+
+   toast("📚 Pomodoro Complete!");
+
+   return;
+  }
+
+  pomoSeconds--;
+
+  updatePomodoro();
+
+ },1000);
+
+}
+
+function pausePomodoro(){
+
+ clearInterval(pomoInterval);
+ pomoInterval=null;
+
+}
+
+function resetPomodoro(){
+
+ pausePomodoro();
+
+ pomoSeconds=25*60;
+
+ updatePomodoro();
+
+}
+
+
+function addStudy(){
+
+ let subject=
+ $("subjectName").value.trim();
+
+ let minutes=
+ Number($("studyMinutes").value);
+
+ if(!subject||minutes<1){
+
+  toast("Subject এবং Minutes দিন");
+
+  return;
+
+ }
+
+ data.study.push({
+
+  id:Date.now(),
+
+  subject,
+
+  minutes
+
+ });
+
+ $("subjectName").value="";
+ $("studyMinutes").value="";
+
+ save();
+
+ toast("Study saved 📚");
+
+}
+
+function renderStudy(){
+
+ let list=$("studyList");
+
+ list.innerHTML=data.study.length?
+
+ data.study.map(s=>`
+
+ <div class="item">
+
+ <div class="grow">
+
+ <b>${escapeHTML(s.subject)}</b>
+
+ <div class="muted">
+ ⏱ ${s.minutes} minutes
+ </div>
+
+ </div>
+
+ <button class="btn danger"
+ onclick="deleteItem('study',${s.id})">
+ ×
+ </button>
+
+ </div>
+
+ `).join("")
+
+ :
+
+ `<div class="muted">
+ Study session নেই
+ </div>`;
+
+}
+
+
+/* =========================
+   EXAMS
+========================= */
+
+function addExam(){
+
+ let name=$("examName").value.trim();
+ let date=$("examDate").value;
+
+ if(!name||!date){
+
+  toast("Exam name এবং date দিন");
+
+  return;
+
+ }
+
+ data.exams.push({
+
+  id:Date.now(),
+  name,
+  date
+
+ });
+
+ $("examName").value="";
+
+ $("examDate").value="";
+
+ save();
+
+}
+
+function renderExams(){
+
+ $("examList").innerHTML=
+
+ data.exams.map(e=>{
+
+  let days=Math.ceil(
+   (new Date(e.date)-new Date())
+   /86400000
+  );
+
+  return `
+
+  <div class="item">
+
+  <div class="grow">
+
+  <b>📅 ${escapeHTML(e.name)}</b>
+
+  <div class="muted">
+  ${e.date} •
+  ${days>=0
+   ?days+" days left"
+   :"Exam passed"}
+  </div>
+
+  </div>
+
+  <button class="btn danger"
+  onclick="deleteItem('exams',${e.id})">
+  ×
+  </button>
+
+  </div>
+
+  `;
+
+ }).join("")||
+
+ `<div class="muted">
+ কোনো Exam নেই
+ </div>`;
+
+}
+
+
+/* =========================
+   ASSIGNMENT
+========================= */
+
+function addAssignment(){
+
+ let name=
+ $("assignmentName").value.trim();
+
+ if(!name){
+
+  toast("Assignment লিখুন");
+
+  return;
+
+ }
+
+ data.assignments.push({
+
+  id:Date.now(),
+  name,
+  date:$("assignmentDate").value,
+  done:false
+
+ });
+
+ $("assignmentName").value="";
+
+ save();
+
+}
+
+function renderAssignments(){
+
+ $("assignmentList").innerHTML=
+
+ data.assignments.map(a=>`
+
+ <div class="item">
+
+ <input type="checkbox"
+ ${a.done?"checked":""}
+ onchange="toggleAssignment(${a.id})">
+
+ <div class="grow ${a.done?"done":""}">
+
+ <b>${escapeHTML(a.name)}</b>
+
+ <div class="muted">
+ ${a.date||""}
+ </div>
+
+ </div>
+
+ <button class="btn danger"
+ onclick="deleteItem('assignments',${a.id})">
+ ×
+ </button>
+
+ </div>
+
+ `).join("")||
+
+ `<div class="muted">
+ Assignment নেই
+ </div>`;
+
+}
+
+function toggleAssignment(id){
+
+ let a=data.assignments
+ .find(x=>x.id===id);
+
+ a.done=!a.done;
+
+ save();
+
+}
+
+
+/* =========================
+   GPA / MARKS
+========================= */
+
+function calculateMarks(){
+
+ let marks=Number($("marks").value);
+ let full=Number($("fullMarks").value);
+
+ if(!full)return;
+
+ let percent=
+ (marks/full)*100;
+
+ let grade=
+ percent>=80?"A+":
+ percent>=70?"A":
+ percent>=60?"B":
+ percent>=50?"C":
+ percent>=40?"D":"F";
+
+ $("marksResult").textContent=
+ percent.toFixed(2)+"% • Grade "+grade;
+
+}
+
+
+/* =========================
+   ROUTINE
+========================= */
+
+function addRoutine(){
+
+ let name=$("routineName").value.trim();
+
+ if(!name){
+
+  toast("Routine লিখুন");
+
+  return;
+
+ }
+
+ data.routine.push({
+
+  id:Date.now(),
+
+  name,
+
+  time:$("routineTime").value,
+
+  part:$("routinePart").value,
+
+  repeat:$("routineRepeat").value,
+
+  done:false
+
+ });
+
+ $("routineName").value="";
+
+ save();
+
+ toast("Routine added ⏰");
+
+}
+
+function renderRoutine(){
+
+ $("routineList").innerHTML=
+
+ data.routine.map(r=>`
+
+ <div class="item">
+
+ <input type="checkbox"
+ ${r.done?"checked":""}
+ onchange="toggleRoutine(${r.id})">
+
+ <div class="grow ${r.done?"done":""}">
+
+ <b>${escapeHTML(r.name)}</b>
+
+ <div class="muted">
+ ${r.part} •
+ ${r.time||""} •
+ ${r.repeat}
+ </div>
+
+ </div>
+
+ <button class="btn danger"
+ onclick="deleteItem('routine',${r.id})">
+ ×
+ </button>
+
+ </div>
+
+ `).join("")||
+
+ `<div class="muted">
+ কোনো Routine নেই
+ </div>`;
+
+}
+
+function toggleRoutine(id){
+
+ let r=data.routine.find(x=>x.id===id);
+
+ r.done=!r.done;
+
+ save();
+
+}
+
+
+/* =========================
+   NOTES
+========================= */
+
+function addNote(){
+
+ let title=$("noteTitle").value.trim();
+ let body=$("noteBody").value.trim();
+
+ if(!title||!body){
+
+  toast("Note লিখুন");
+
+  return;
+
+ }
+
+ data.notes.push({
+
+  id:Date.now(),
+
+  title,
+
+  body,
+
+  important:$("importantNote").checked
+
+ });
+
+ $("noteTitle").value="";
+ $("noteBody").value="";
+
+ save();
+
+ toast("Note saved 📝");
+
+}
+
+function renderNotes(){
+
+ let search=
+ ($("noteSearch").value||"")
+ .toLowerCase();
+
+ let notes=data.notes.filter(n=>
+  (n.title+" "+n.body)
+  .toLowerCase()
+  .includes(search)
+ );
+
+ $("noteList").innerHTML=
+
+ notes.map(n=>`
+
+ <div class="item">
+
+ <div class="grow">
+
+ <b>
+ ${n.important?"⭐ ":""}
+ ${escapeHTML(n.title)}
+ </b>
+
+ <div class="muted">
+ ${escapeHTML(n.body)}
+ </div>
+
+ </div>
+
+ <button class="btn danger"
+ onclick="deleteItem('notes',${n.id})">
+ ×
+ </button>
+
+ </div>
+
+ `).join("")||
+
+ `<div class="muted">
+ কোনো Note নেই
+ </div>`;
+
+}
+
+
+/* =========================
+   MONEY
+========================= */
+
+function addMoney(){
+
+ let description=
+ $("moneyDescription").value.trim();
+
+ let amount=
+ Number($("moneyAmount").value);
+
+ if(!description||amount<0){
+
+  toast("Description এবং Amount দিন");
+
+  return;
+
+ }
+
+ data.money.push({
+
+  id:Date.now(),
+
+  type:$("moneyType").value,
+
+  description,
+
+  amount,
+
+  category:$("moneyCategory").value,
+
+  date:todayKey()
+
+ });
+
+ $("moneyDescription").value="";
+ $("moneyAmount").value="";
+
+ save();
+
+ toast("Money saved 💰");
+
+}
+
+function setBudget(){
+
+ data.budget=
+ Number($("budgetInput").value)||0;
+
+ save();
+
+ toast("Budget saved 🎯");
+
+}
+
+function renderMoney(){
+
+ let income=
+ data.money
+ .filter(x=>x.type==="Income")
+ .reduce((s,x)=>s+x.amount,0);
+
+ let expense=
+ data.money
+ .filter(x=>x.type==="Expense")
+ .reduce((s,x)=>s+x.amount,0);
+
+ $("incomeTotal").textContent=
+ "৳"+income;
+
+ $("moneyExpense").textContent=
+ "৳"+expense;
+
+ $("balanceTotal").textContent=
+ "৳"+(income-expense);
+
+ $("budgetTotal").textContent=
+ "৳"+data.budget;
+
+ $("moneyList").innerHTML=
+
+ data.money.map(m=>`
+
+ <div class="item">
+
+ <div class="grow">
+
+ <b>
+ ${m.type==="Income"?"💵":"💸"}
+ ${escapeHTML(m.description)}
+ </b>
+
+ <div class="muted">
+ ${m.category} • ${m.date}
+ </div>
+
+ </div>
+
+ <b>৳${m.amount}</b>
+
+ <button class="btn danger"
+ onclick="deleteItem('money',${m.id})">
+ ×
+ </button>
+
+ </div>
+
+ `).join("")||
+
+ `<div class="muted">
+ কোনো হিসাব নেই
+ </div>`;
+
+}
+
+
+/* =========================
+   SCIENTIFIC CALCULATOR
+========================= */
+
+function calcInput(value){
+
+ let display=$("calcDisplay");
+
+ if(display.value==="0"){
+  display.value="";
+ }
+
+ display.value+=value;
+
+}
+
+function clearCalc(){
+
+ $("calcDisplay").value="0";
+
+}
+
+function backspace(){
+
+ let d=$("calcDisplay");
+
+ d.value=
+ d.value.length>1
+ ?d.value.slice(0,-1)
+ :"0";
+
+}
+
+function calculate(){
+
+ let d=$("calcDisplay");
+
+ try{
+
+  if(!/^[0-9+\-*/(). ]+$/.test(d.value))
+   throw Error();
+
+  d.value=
+  Function("return "+d.value)();
+
+ }catch{
+
+  d.value="Error";
+
+ }
+
+}
+
+function scientific(type){
+
+ let d=$("calcDisplay");
+
+ let x=Number(d.value);
+
+ let result;
+
+ if(type==="sin")
+  result=Math.sin(x*Math.PI/180);
+
+ if(type==="cos")
+  result=Math.cos(x*Math.PI/180);
+
+ if(type==="tan")
+  result=Math.tan(x*Math.PI/180);
+
+ if(type==="sqrt")
+  result=Math.sqrt(x);
+
+ if(type==="log")
+  result=Math.log10(x);
+
+ if(type==="ln")
+  result=Math.log(x);
+
+ if(type==="square")
+  result=x*x;
+
+ d.value=
+ Number(result.toFixed(10));
+
+}
+
+
+/* =========================
+   BUSINESS CALCULATOR
+========================= */
+
+function profitLoss(){
+
+ let cost=Number($("costPrice").value);
+ let sell=Number($("sellPrice").value);
+
+ let difference=sell-cost;
+
+ $("profitResult").textContent=
+ difference>=0
+ ?"Profit: ৳"+difference
+ :"Loss: ৳"+Math.abs(difference);
+
+}
+
+function vatCalc(){
+
+ let amount=
+ Number($("vatAmount").value);
+
+ let rate=
+ Number($("vatRate").value);
+
+ let vat=
+ amount*rate/100;
+
+ $("vatResult").textContent=
+ "VAT/GST: ৳"+vat.toFixed(2)
+ +" • Total: ৳"+
+ (amount+vat).toFixed(2);
+
+}
+
+
+/* =========================
+   TOOLS
+========================= */
+
+function showTool(id,button){
+
+ document.querySelectorAll(".tool")
+ .forEach(x=>x.style.display="none");
+
+ $(id).style.display="block";
+
+ document.querySelectorAll(".tool-tab")
+ .forEach(x=>x.classList.remove("active"));
+
+ button.classList.add("active");
+
+}
+
+
+/* AGE */
+
+function ageCalculator(){
+
+ let birth=
+ new Date($("birthDate").value);
+
+ if(isNaN(birth))return;
+
+ let now=new Date();
+
+ let age=
+ now.getFullYear()-
+ birth.getFullYear();
+
+ let birthday=
+ new Date(
+  now.getFullYear(),
+  birth.getMonth(),
+  birth.getDate()
+ );
+
+ if(birthday>now)age--;
+
+ $("ageResult").textContent=
+ "আপনার বয়স: "+age+" বছর";
+
+}
+
+
+/* DATE DIFFERENCE */
+
+function dateDifference(){
+
+ let a=
+ new Date($("dateOne").value);
+
+ let b=
+ new Date($("dateTwo").value);
+
+ let days=
+ Math.abs(
+  Math.round((b-a)/86400000)
+ );
+
+ $("dateResult").textContent=
+ days+" দিন";
+
+}
+
+
+/* COUNTDOWN */
+
+let countdownInterval=null;
+
+function startCountdown(){
+
+ clearInterval(countdownInterval);
+
+ let target=
+ new Date($("countDate").value)
+ .getTime();
+
+ countdownInterval=
+ setInterval(()=>{
+
+  let diff=target-Date.now();
+
+  if(diff<=0){
+
+   clearInterval(countdownInterval);
+
+   $("countResult").textContent=
+   "🎉 Time Complete!";
+
+   toast("Countdown complete!");
+
+   return;
+
+  }
+
+  let sec=Math.floor(diff/1000);
+
+  let days=Math.floor(sec/86400);
+
+  sec%=86400;
+
+  let hours=Math.floor(sec/3600);
+
+  sec%=3600;
+
+  let minutes=Math.floor(sec/60);
+
+  sec%=60;
+
+  $("countResult").textContent=
+  days+"d "
+  +hours+"h "
+  +minutes+"m "
+  +sec+"s";
+
+ },1000);
+
+}
+
+
+/* SIMPLE TIMER */
+
+let simpleTimerInterval=null;
+
+function startSimpleTimer(){
+
+ clearInterval(simpleTimerInterval);
+
+ let seconds=
+ Number($("timerSeconds").value)||0;
+
+ simpleTimerInterval=
+ setInterval(()=>{
+
+  if(seconds<=0){
+
+   clearInterval(simpleTimerInterval);
+
+   toast("⏰ Timer complete!");
+
+   return;
+
+  }
+
+  seconds--;
+
+  let m=Math.floor(seconds/60);
+
+  let s=seconds%60;
+
+  $("simpleTimer").textContent=
+  String(m).padStart(2,"0")
+  +":"+String(s).padStart(2,"0");
+
+ },1000);
+
+}
+
+
+/* CONVERTER */
+
+function loadUnits(){
+
+ let type=
+ $("conversionType").value;
+
+ let units=
+ type==="Length"
+ ?["meter","kilometer","centimeter","feet","inch"]
+ :type==="Weight"
+ ?["kg","gram","pound"]
+ :["C","F","K"];
+
+ $("convertFrom").innerHTML=
+ units.map(u=>`<option>${u}</option>`).join("");
+
+ $("convertTo").innerHTML=
+ units.map(u=>`<option>${u}</option>`).join("");
+
+}
+
+function convert(){
+
+ let value=
+ Number($("convertValue").value);
+
+ let from=$("convertFrom").value;
+ let to=$("convertTo").value;
+ let type=$("conversionType").value;
+
+ let result=value;
+
+ if(type==="Length"){
+
+  let u={
+   meter:1,
+   kilometer:1000,
+   centimeter:.01,
+   feet:.3048,
+   inch:.0254
+  };
+
+  result=value*u[from]/u[to];
+
+ }
+
+ else if(type==="Weight"){
+
+  let u={
+   kg:1,
+   gram:.001,
+   pound:.453592
+  };
+
+  result=value*u[from]/u[to];
+
+ }
+
+ else{
+
+  if(from==="C"&&to==="F")
+   result=value*9/5+32;
+
+  else if(from==="F"&&to==="C")
+   result=(value-32)*5/9;
+
+  else if(from==="C"&&to==="K")
+   result=value+273.15;
+
+  else if(from==="K"&&to==="C")
+   result=value-273.15;
+
+  else if(from==="F"&&to==="K")
+   result=(value-32)*5/9+273.15;
+
+  else if(from==="K"&&to==="F")
+   result=(value-273.15)*9/5+32;
+
+ }
+
+ $("convertResult").textContent=
+ Number(result.toFixed(6));
+
+}
+
+
+/* TIP */
+
+function tipCalculator(){
+
+ let bill=
+ Number($("tipBill").value);
+
+ let percent=
+ Number($("tipPercent").value);
+
+ let tip=bill*percent/100;
+
+ $("tipResult").textContent=
+ "Tip: ৳"+tip.toFixed(2)
+ +" • Total: ৳"+
+ (bill+tip).toFixed(2);
+
+}
+
+
+/* DISCOUNT */
+
+function discountCalculator(){
+
+ let price=
+ Number($("discountPrice").value);
+
+ let percent=
+ Number($("discountPercent").value);
+
+ let discount=
+ price*percent/100;
+
+ $("discountResult").textContent=
+ "Discount: ৳"+discount.toFixed(2)
+ +" • Pay: ৳"+
+ (price-discount).toFixed(2);
+
+}
+
+
+/* =========================
+   ACHIEVEMENTS
+========================= */
+
+function renderAchievements(){
+
+ let completedTasks=
+ data.tasks.filter(x=>x.done).length;
+
+ let completedGoals=
+ data.goals.filter(x=>x.progress>=100).length;
+
+ let achievements=[
+
+ ["🔥","3 Day Streak",
+ data.streak.days>=3],
+
+ ["⭐","7 Day Streak",
+ data.streak.days>=7],
+
+ ["🏆","30 Day Streak",
+ data.streak.days>=30],
+
+ ["✅","10 Tasks Complete",
+ completedTasks>=10],
+
+ ["📚","5 Study Sessions",
+ data.study.length>=5],
+
+ ["🎯","Goal Complete",
+ completedGoals>=1]
+
+ ];
+
+ $("achievementList").innerHTML=
+ achievements.map(a=>`
+
+ <div class="achievement ${a[2]?"":"locked"}">
+
+ <div style="font-size:30px">
+ ${a[0]}
+ </div>
+
+ <b>${a[1]}</b>
+
+ <div class="muted">
+ ${a[2]?"Unlocked 🎉":"Locked"}
+ </div>
+
+ </div>
+
+ `).join("");
+
+}
+
+
+/* =========================
+   NOTIFICATION
+========================= */
+
+async function enableNotifications(){
+
+ if(!("Notification" in window)){
+
+  toast("এই browser Notification support করে না");
+
+  return;
+
+ }
+
+ let permission=
+ await Notification.requestPermission();
+
+ if(permission==="granted")
+  toast("🔔 Notification Enabled!");
+
+ else
+  toast("Permission দেওয়া হয়নি");
+
+}
+
+
+/* =========================
+   REMINDER
+========================= */
+
+function checkReminders(){
+
+ let now=Date.now();
+
+ data.tasks.forEach(task=>{
+
+  if(
+   task.date &&
+   !task.done &&
+   !task.notified
+  ){
+
+   let taskTime=
+   new Date(task.date).getTime();
+
+   if(
+    now>=taskTime &&
+    now-taskTime<120000
+   ){
+
+    task.notified=true;
+
+    let message=
+    task.category==="Study"
+
+    ?(data.name||"আপনার")
+     +", আপনার পড়ার সময় হয়ে গেছে 📚"
+
+    :(data.name||"আপনার")
+     +", আপনার কাজের সময় হয়ে গেছে ⏰";
+
+    toast(
+     message+" — "+task.name
+    );
+
+    if(
+     "Notification" in window &&
+     Notification.permission==="granted"
+    ){
+
+     new Notification(
+      "LifeMate 🔔",
+      {
+       body:
+       message+" — "+task.name
+      }
+     );
+
+    }
+
+   }
+
+  }
+
+ });
+
+ localStorage.setItem(
+  STORAGE_KEY,
+  JSON.stringify(data)
+);
+
+}
+
+
+/* =========================
+   BACKUP
+========================= */
+
+function exportBackup(){
+
+ let blob=
+ new Blob(
+  [JSON.stringify(data,null,2)],
+  {type:"application/json"}
+ );
+
+ let url=
+ URL.createObjectURL(blob);
+
+ let a=document.createElement("a");
+
+ a.href=url;
+ a.download="LifeMate-Backup.json";
+
+ a.click();
+
+ URL.revokeObjectURL(url);
+
+ toast("Backup exported 📤");
+
+}
+
+
+function importBackup(event){
+
+ let file=
+ event.target.files[0];
+
+ if(!file)return;
+
+ let reader=
+ new FileReader();
+
+ reader.onload=()=>{
+
+  try{
+
+   data=
+   JSON.parse(reader.result);
+
+   save();
+
+   toast("Backup restored ✅");
+
+  }catch{
+
+   toast("Backup file invalid");
+
+  }
+
+ };
+
+ reader.readAsText(file);
+
+}
+
+
+/* =========================
+   RESET
+========================= */
+
+function resetApp(){
+
+ if(
+  confirm(
+   "সব LifeMate data মুছে ফেলবেন?"
+  )
+ ){
+
+  localStorage.removeItem(
+   STORAGE_KEY
+  );
+
+  location.reload();
+
+ }
+
+}
+
+
+/* =========================
+   SECURITY / HTML
+========================= */
+
+function escapeHTML(text){
+
+ return String(text)
+ .replace(/&/g,"&amp;")
+ .replace(/</g,"&lt;")
+ .replace(/>/g,"&gt;")
+ .replace(/"/g,"&quot;")
+ .replace(/'/g,"&#039;");
+
+}
+
+
+/* =========================
+   RENDER ALL
+========================= */
+
+function renderAll(){
+
+ renderTasks();
+ renderGoals();
+ renderStudy();
+ renderExams();
+ renderAssignments();
+ renderRoutine();
+ renderNotes();
+ renderMoney();
+ renderAchievements();
+
+}
+
+
+/* =========================
+   FIRST START
+========================= */
+
+function firstStart(){
+
+ if(!data.name){
+
+  setTimeout(()=>{
+
+   let name=
+   prompt(
+    "LifeMate-এ স্বাগতম! 👋\nআপনার নাম লিখুন:"
+   );
+
+   if(name&&name.trim()){
+
+    data.name=name.trim();
+
+    save();
+
+    toast(
+     "স্বাগতম, "+data.name+"! 🎉"
+    );
+
+   }
+
+  },500);
+
+ }
+
+}
+
+
+/* =========================
+   INIT
+========================= */
+
+if(data.dark){
+
+ document.body.classList.add("dark");
+
+}
+
+$("profileName").value=data.name;
+$("profileAge").value=data.age;
+
+loadUnits();
+
+updatePomodoro();
+
+renderAll();
+
+updateDashboard();
+
+firstStart();
+
+setInterval(
+ checkReminders,
+ 30000
+);
+
+</script>
+
+</body>
+</html>
